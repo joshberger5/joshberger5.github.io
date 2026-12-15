@@ -10,16 +10,18 @@
             <div class="exp-card__title">Software Engineer</div>
             <div class="exp-card__company">ICE</div>
           </div>
-          <div class="exp-card__period">Aug 2024 – Present</div>
+          <div class="exp-card__period">Sep 2024 – Present</div>
         </div>
         <ul class="exp-card__bullets">
-          <li>Cut latency on a core create operation by 97% (10.5s to 0.4s average, 14.7s to 0.7s at p99) by replacing an application-layer duplicate check with an O(1) database index lookup, clearing the blocker that kept teams from migrating off the deprecated endpoint.</li>
-          <li>Reduced API latency by 20+ seconds across three services by resolving compounding N+1 queries in JPA that had been hanging the UI, replacing per-entity select loops with batch loading and cutting redundant count queries by switching pagination from JPA Page to Slice; load-tested against 197,000 records with zero failures.</li>
-          <li>Rewrote a 13,000-line backend service to replace a deprecated third-party workflow library with an in-house data layer, removing a scaling ceiling and unpatched security vulnerabilities while making new features faster to ship.</li>
-          <li>Added asynchronous bulk actions across six operation types to an event-driven Kafka pipeline and delivered a feature a client needed for their production launch, catching a latent infinite-retry bug before it could cause an outage.</li>
-          <li>Built an LLM-integrated tool that auto-generated configuration for 30,000+ UI fields across 1,100 legacy screens, replacing manual setup, by reverse-engineering undocumented rules from 2,000 source files; allowed 50 developers finish entering the remaining fields in a single day.</li>
-          <li>Pinpointed the failure in a priority-1 outage within 30 seconds of walking into the room, after the team had been stuck for hours; shipped the root-cause fix across two services and later ran a team training on the debugging setup.</li>
-          <li>Diagnosed why an integration test suite took over 1,000 seconds and rebuilt it to run in under 2 seconds, instead of patching around the timeout; raised mutation test coverage from 80% to 96% with PITest.</li>
+          <li>Enabled a 62-person team across two departments to close 96 metadata tickets in a one-day push, eliminating 30 to 45 minutes of manual work per ticket, by building the Java RAG pipeline and Claude 3.7 Sonnet API integration behind a tool that drafts metadata for legacy mainframe UI fields, grounded on 34,000+ field descriptions extracted in Python by matching 3,100+ HTML documentation pages to 1,700+ views despite no shared identifiers.</li>
+          <li>Cut a high-volume endpoint's latency by 97% (10.5s to 0.4s average, 14.7s to 0.7s at p99) by moving duplicate detection into a hashed, indexed database lookup with an advisory lock, so other teams could migrate to it.</li>
+          <li>Eliminated N+1 queries on five endpoints through entity graphs and batch fetching, ending 504 timeouts and cutting one endpoint from 12.3s to 1.4s; added Hibernate-statistics tests that fail if the N+1s return.</li>
+          <li>Led a 15,000-line rewrite moving a core service off a forked task-management library pinned to an end-of-life Spring Boot version onto an in-house data store; load testing created 197,000+ records in 30 minutes with zero failed requests and a 258ms median.</li>
+          <li>Pinpointed the failure in 30 seconds in a priority-1 outage that broke cross-system sync for every client after the tech leads had been stuck for hours; ran the full four service UI-to-Kafka path locally to rule out application logic and demoed it to the team, traced the cause to a library upgrade that broke a case-sensitive message header, and shipped case-insensitive header handling across two services so the upgrade could be reapplied.</li>
+          <li>Replaced a service's 276 tests with 347 that run 59s faster, raising mutation coverage from 84% to 95% and swapped Kafka timeout tests that could stall the suite for 1,100+ seconds for configuration tests that run in under 2 seconds, and deleted 100+ unused mock files.</li>
+          <li>Shipped reopening closed tasks across four services before a client's production launch deadline, including syncing with a legacy mainframe task system, and fixed two bugs it exposed: a stale API contract that turned any list containing a reopened task into a 500, and an infinite Kafka retry loop triggered by a stale message schema, which I made non-retryable before it reached production.</li>
+          <li>Integrated a Temporal workflow engine with a task platform across 7 repositories so mortgage servicers can launch and track automated business processes from their task queue, including human-in-the-loop steps, and the work was featured in a CTO demo.</li>
+          <li>Added live mainframe loan data to each task's info panel in a React/Typescript microfrontend; first moved another team's components and types into the shared UI library so both products import one copy instead of maintaining diverging forks, and built the backend-for-frontend endpoints behind it.</li>
         </ul>
       </div>
 
@@ -29,11 +31,11 @@
             <div class="exp-card__title">Software Engineer Intern</div>
             <div class="exp-card__company">ICE</div>
           </div>
-          <div class="exp-card__period">May 2024 – Aug 2024</div>
+          <div class="exp-card__period">May 2024 – Sep 2024</div>
         </div>
         <ul class="exp-card__bullets">
-          <li>Selected as 1 of 3 interns (out of 50+) to receive a return offer.</li>
-          <li>Led a 6-person intern team to deliver a production-ready backend service integrated with legacy mainframe systems.</li>
+          <li>Led a 6-person intern team that delivered a production-ready backend service integrated with legacy mainframe systems.</li>
+          <li>1 of 3 interns out of 50+ to receive a return offer.</li>
         </ul>
       </div>
 
