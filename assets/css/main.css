@@ -678,7 +678,6 @@ section {
 }
 
 .project-video {
-  aspect-ratio: 16 / 9;
   background: #000;
   border: 1px solid var(--border);
   border-bottom: 0;
@@ -686,11 +685,13 @@ section {
   overflow: hidden;
 }
 
+/* Square, to match the gameplay video */
 .project-video__play,
 .project-video iframe {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 1;
   border: 0;
 }
 
