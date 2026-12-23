@@ -232,6 +232,7 @@ section {
   .hero__name,
   .hero__tagline,
   .hero__cta,
+  .hero__demo,
   .hero__visual { animation: none; }
 }
 
@@ -280,6 +281,43 @@ section {
   gap: 12px;
   flex-wrap: wrap;
   animation: heroFadeUp 0.5s 0.3s ease both;
+}
+
+.hero__demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+  color: var(--text);
+  animation: heroFadeUp 0.5s 0.4s ease both;
+}
+
+.hero__demo-thumb {
+  flex: none;
+  width: 112px;
+  height: 63px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.hero__demo .play-thumb::after {
+  width: 32px;
+  height: 32px;
+}
+
+.hero__demo-text strong,
+.hero__demo-text small {
+  display: block;
+}
+
+.hero__demo-text strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.hero__demo-text small {
+  color: var(--muted);
+  font-size: 0.82rem;
 }
 
 .hero__visual {
@@ -602,6 +640,87 @@ section {
   gap: 10px;
   flex-wrap: wrap;
   margin-top: auto;
+}
+
+/* Video sits on top of its card; subgrid keeps both cards on the same row */
+@media (min-width: 901px) {
+  .projects__grid {
+    grid-template-rows: auto auto;
+    row-gap: 0;
+  }
+
+  .project-feature {
+    grid-row: 1 / 3;
+    display: grid;
+    grid-template-rows: subgrid;
+  }
+
+  .project-feature + .project-card {
+    grid-area: 2 / 2;
+  }
+}
+
+.project-feature {
+  transition: transform var(--transition);
+}
+
+.project-feature:hover {
+  transform: translateY(-3px);
+}
+
+.project-feature .project-card {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.project-feature .project-card:hover {
+  transform: none;
+}
+
+.project-video {
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  overflow: hidden;
+}
+
+.project-video__play,
+.project-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Thumbnail with a play icon */
+.play-thumb {
+  position: relative;
+  overflow: hidden;
+}
+
+.play-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(13, 17, 23, 0.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center / 62% no-repeat;
+  transition: background-color var(--transition);
+}
+
+.play-thumb:hover::after,
+.hero__demo:hover .play-thumb::after {
+  background-color: #1f6feb;
 }
 
 /* ============================================================
